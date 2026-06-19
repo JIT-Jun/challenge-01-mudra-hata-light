@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JIT-Jun — Мудра хата: світло · v0.5</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div>
+        <h1>Мудра хата: світло <span class="version">v0.5</span></h1>
+        <p class="lead">
+          Слайдер змінює освітленість надворі. Коли стає темно, автоматика вмикає світло в усіх зонах.
+          Коли знову світло — автоматика все вимикає. Після цього світлом можна керувати вручну окремо.
+        </p>
+      </div>
+
+      <button class="theme-button" id="themeToggle" type="button" aria-label="Перемкнути тему">
+        Світла тема
+      </button>
+    </header>
+
+    <div class="scene" id="scene">
+      <object id="houseSvg" type="image/svg+xml" data="assets/mudra-hata.svg" aria-label="Мудра хата у розрізі"></object>
+    </div>
+
+    <section class="controls" aria-label="Керування освітленням">
+      <div class="controls-top">
+        <label class="label" for="lightSensor">Освітленість надворі</label>
+        <div class="status-row">
+          <span class="status" id="status">Завантаження SVG…</span>
+          <span class="value" id="sensorValue">85%</span>
+        </div>
+      </div>
+
+      <input id="lightSensor" type="range" min="0" max="100" value="85" />
+
+      <div class="switches" aria-label="Ручне керування зонами">
+        <div class="switch-card">
+          <div>
+            <div class="switch-title">Спальня</div>
+            <div class="switch-subtitle">верхня ліва кімната</div>
+          </div>
+          <label class="switch" aria-label="Світло у спальні">
+            <input type="checkbox" id="toggle-bedroom">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="switch-card">
+          <div>
+            <div class="switch-title">Кабінет</div>
+            <div class="switch-subtitle">верхня права кімната</div>
+          </div>
+          <label class="switch" aria-label="Світло в кабінеті">
+            <input type="checkbox" id="toggle-office">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="switch-card">
+          <div>
+            <div class="switch-title">Вітальня</div>
+            <div class="switch-subtitle">нижня ліва кімната</div>
+          </div>
+          <label class="switch" aria-label="Світло у вітальні">
+            <input type="checkbox" id="toggle-living">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="switch-card">
+          <div>
+            <div class="switch-title">Кухня</div>
+            <div class="switch-subtitle">нижня права кімната</div>
+          </div>
+          <label class="switch" aria-label="Світло на кухні">
+            <input type="checkbox" id="toggle-kitchen">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="switch-card switch-card-wide">
+          <div>
+            <div class="switch-title">Коридор</div>
+            <div class="switch-subtitle">центральна зона внизу</div>
+          </div>
+          <label class="switch" aria-label="Світло в коридорі">
+            <input type="checkbox" id="toggle-hall">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Пояснення логіки">
+      <div class="card">
+        <strong>Логіка</strong>
+        <code>середовище → датчик → умова → контролер → дія</code><br>
+        <span id="logicText">якщо освітленість &lt; 45 → увімкнути все світло; якщо ≥ 45 → вимкнути все світло</span>
+      </div>
+
+      <div class="card">
+        <strong>Що змінюється</strong>
+        тема сторінки, фон неба, скло у вікнах, кімнати, коридор, лампи та абажури
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
